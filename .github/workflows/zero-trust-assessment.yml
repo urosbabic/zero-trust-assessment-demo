@@ -188,26 +188,26 @@ jobs:
             }
 
             $html = @"
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <title>Zero Trust Assessment Report</title>
-  <style>
-    body { font-family: Segoe UI, Arial, sans-serif; margin: 24px; color: #1f1f1f; }
-    h1 { margin-bottom: 12px; }
-    table { border-collapse: collapse; width: 100%; max-width: 900px; }
-    td { border: 1px solid #d0d7de; padding: 10px 12px; vertical-align: top; }
-  </style>
-</head>
-<body>
-  <h1>Zero Trust Assessment report</h1>
-  <table>
-    $($rows -join "`n")
-  </table>
-</body>
-</html>
-"@
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8" />
+            <title>Zero Trust Assessment Report</title>
+            <style>
+              body { font-family: Segoe UI, Arial, sans-serif; margin: 24px; color: #1f1f1f; }
+              h1 { margin-bottom: 12px; }
+              table { border-collapse: collapse; width: 100%; max-width: 900px; }
+              td { border: 1px solid #d0d7de; padding: 10px 12px; vertical-align: top; }
+            </style>
+          </head>
+          <body>
+            <h1>Zero Trust Assessment report</h1>
+            <table>
+              $($rows -join "`n")
+            </table>
+          </body>
+          </html>
+          "@
 
             $html | Set-Content -Path $reportFile -Encoding UTF8
             $html | Set-Content -Path $classicReportFile -Encoding UTF8
@@ -290,26 +290,26 @@ jobs:
               $reportFile = Join-Path $reportPath 'ZeroTrustAssessmentReport.html'
               $classicReportFile = Join-Path $reportPath 'ZeroTrustAssessmentReport-classic.html'
               $html = @"
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <title>Zero Trust Assessment Report</title>
-  <style>
-    body { font-family: Segoe UI, Arial, sans-serif; margin: 24px; color: #1f1f1f; }
-    h1 { margin-bottom: 12px; }
-    pre { background: #f6f8fa; border: 1px solid #d0d7de; padding: 12px; border-radius: 6px; white-space: pre-wrap; }
-  </style>
-</head>
-<body>
-  <h1>Zero Trust Assessment report</h1>
-  <p><strong>Timestamp:</strong> $(Get-Date -Format o)</p>
-  <p><strong>TenantId:</strong> $tenantId</p>
-  <p><strong>ClientId:</strong> $clientId</p>
-  <pre>$safeNativeError</pre>
-</body>
-</html>
-"@
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8" />
+            <title>Zero Trust Assessment Report</title>
+            <style>
+              body { font-family: Segoe UI, Arial, sans-serif; margin: 24px; color: #1f1f1f; }
+              h1 { margin-bottom: 12px; }
+              pre { background: #f6f8fa; border: 1px solid #d0d7de; padding: 12px; border-radius: 6px; white-space: pre-wrap; }
+            </style>
+          </head>
+          <body>
+            <h1>Zero Trust Assessment report</h1>
+            <p><strong>Timestamp:</strong> $(Get-Date -Format o)</p>
+            <p><strong>TenantId:</strong> $tenantId</p>
+            <p><strong>ClientId:</strong> $clientId</p>
+            <pre>$safeNativeError</pre>
+          </body>
+          </html>
+          "@
               $html | Set-Content -Path $reportFile -Encoding UTF8
               $html | Set-Content -Path $classicReportFile -Encoding UTF8
               Write-Warning "Native Zero Trust Assessment failed in this GitHub-hosted runner. The report was still written as a valid HTML fallback."
